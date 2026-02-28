@@ -2,6 +2,28 @@
 
 All notable changes to `filament-kanban` will be documented in this file.
 
+## v3.0.0 - Unreleased
+
+### Breaking Changes
+
+* Filament v4 and v5 support — requires `filament/filament ^4.0|^5.0` and PHP 8.2+
+* Dropped Laravel 10 support (Filament v4+ requires Laravel 11.28+)
+* `$view` property is no longer static (changed from `protected static string $view` to `protected string $view`)
+* `$navigationIcon` type changed to `string | BackedEnum | null`
+* Edit modal form method signature changed: `form(Schema $schema): Schema` (using `Filament\Schemas\Schema` instead of `Filament\Forms\Form`)
+* Edit modal Blade view updated: `x-filament-panels::form` replaced with plain `<form>`, modal `header` slot renamed to `heading`
+* Tailwind CSS upgraded to v4 with CSS-based configuration
+
+### What's Changed
+
+* Updated `composer.json` to require `filament/filament ^4.0|^5.0` and `php ^8.2`
+* Added Pest v4 support, dropped Pest v2
+* Widened `spatie/eloquent-sortable` to `^4.1|^5.0`
+* Dropped Laravel 10 related dev dependencies (collision v7, testbench v8)
+* Migrated `HasEditRecordModal` to use Filament v4's unified Schema system
+* Updated Blade views for Filament v4 modal component changes
+* Rebuilt CSS assets with Tailwind v4
+
 ## v2.11.0 - 2025-07-19
 
 ### What's Changed

@@ -1,17 +1,3 @@
-const preset = require('./vendor/filament/filament/tailwind.config.preset')
-
-module.exports = {
-    presets: [preset],
-    content: [
-        './app/Filament/**/*.php',
-        './resources/views/**/*.blade.php',
-        './vendor/filament/**/*.blade.php',
-    ],
-    theme: {
-        extend: {
-            animation: {
-                'pulse-twice': 'pulse 1s cubic-bezier(0, 0, 0.2, 1) 2',
-            }
-        }
-    }
-}
+// This file is retained for backward compatibility.
+// Tailwind v4 uses CSS-based configuration in resources/css/index.css.
+// Custom theme extensions should be added via @theme in the CSS file.

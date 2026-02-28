@@ -80,6 +80,19 @@ protected static string $statusEnum = UserStatus::class;
 
 ## Upgrade Guide
 
+### Upgrading from v2 to v3 (Filament v4)
+
+Version 3.x supports Filament v4 and v5, and requires PHP 8.2+. If you need Filament v3 support, use version 2.x.
+
+- [ ] Update your `composer.json` to require `"mokhosh/filament-kanban": "^3.0"`
+- [ ] If you override `$view` in your board class, remove the `static` keyword: `protected string $view = '...'`
+- [ ] If you override `$navigationIcon`, update the type: `protected static string | BackedEnum | null $navigationIcon = '...'`
+- [ ] If you override the `form()` method, update the type hints from `Filament\Forms\Form` to `Filament\Schemas\Schema`
+- [ ] If you published the `edit-record-modal` view, note that `x-filament-panels::form` has been replaced with a plain `<form>` tag, and the `header` slot is now `heading`
+- [ ] Re-publish assets: `php artisan filament:assets`
+
+### Upgrading from v1 to v2
+
 If you have version 1.x on your application, and you want to upgrade to version 2.x, here is your checklist:
 
 - [ ] You need to override `$model` and `$statusEnum` as mentioned in [the last part](#usage)
@@ -214,7 +227,7 @@ protected bool $editModalSlideOver = true;
 ### Changing the navigation icon
 
 ```php
-protected static ?string $navigationIcon = 'heroicon-o-document-text';
+protected static string | BackedEnum | null $navigationIcon = 'heroicon-o-document-text';
 ```
 
 ### Changing the model property that's used as the title
@@ -245,7 +258,7 @@ The above method will replace the views for all Kanban boards in your applicatio
 Alternatively, you might want to change views for one of your boards. You can override each view by overriding these properties:
 
 ```php
-protected static string $view = 'filament-kanban::kanban-board';
+protected string $view = 'filament-kanban::kanban-board';
 
 protected static string $headerView = 'filament-kanban::kanban-header';
 
