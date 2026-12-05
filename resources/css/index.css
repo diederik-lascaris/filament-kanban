@@ -1,6 +1,14 @@
-@import 'tailwindcss' source(none);
-@import '../../vendor/filament/filament/resources/css/theme.css';
+/*
+ * Compiled into resources/dist/filament-kanban.css and registered on every panel page.
+ * Only emit the utilities used by this package's views: Filament's own stylesheet
+ * already provides its component styles, and a bundled copy of them goes stale and
+ * overrides the host application's Filament version.
+ */
+@import 'tailwindcss/utilities' source(none);
+@reference '../../vendor/filament/filament/resources/css/theme.css';
 
 @source '../views/**/*.blade.php';
 
-.grabbing * { @apply !cursor-grabbing }
+.grabbing * {
+    @apply cursor-grabbing!;
+}

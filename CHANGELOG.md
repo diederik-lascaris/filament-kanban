@@ -23,6 +23,7 @@ All notable changes to `filament-kanban` will be documented in this file.
 * Migrated `HasEditRecordModal` to use Filament v4's unified Schema system
 * Updated Blade views for Filament v4 modal component changes
 * Rebuilt CSS assets with Tailwind v4
+* The bundled stylesheet now contains only the utilities used by the kanban views. It no longer embeds a copy of the Filament theme, which went stale and overrode newer Filament component styles (for example the date picker calendar on Filament 4.12+)
 
 ## v2.11.0 - 2025-07-19
 
